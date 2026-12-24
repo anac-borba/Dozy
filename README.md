@@ -2,11 +2,23 @@
 
 A native iOS pill tracker built with SwiftUI. Press and hold today's pill to pop it out of the blister pack.
 
-- Two-week foil pack, one pill per day
-- Only today's pill can be popped; missed days stay visible
-- Doses saved on the device, with a confirmed undo for the current day
-- VoiceOver and Reduce Motion support
+> **Design by [Aditya Raotole](https://x.com/RaotoleAditya)**, rebuilt here with his permission. This is a personal project: it is not for sale and not on the App Store.
+
+- **Today:** a two-week foil pack where only today's pill can be popped, with sound, haptics and a confirmed undo
+- **History:** a monthly calendar with the time of each dose, plus current and longest streaks
+- **Refills:** pills left, the day they run out, lot, expiry and an optional warning
+- **You:** a discreet daily reminder, CSV export and full data deletion
+
+Everything is stored on the device. VoiceOver and Reduce Motion are supported.
+
+## Running it
 
 Requires Xcode 16 or later and iOS 17 or later. Open `Dozy.xcodeproj` and run. Launch with `--sample` to see example history.
 
-Dozy is a personal project, not medical advice. The medication shown is fictional.
+## Credits
+
+The original Dozy design and interaction are by [Aditya Raotole](https://x.com/RaotoleAditya). The code, textures and sounds were made from scratch for this project, as were the History, Refills and You screens.
+
+Typeface: Atkinson Hyperlegible Next, by the Braille Institute, under the SIL Open Font License.
+
+The medication shown is fictional. Dozy is not medical advice.

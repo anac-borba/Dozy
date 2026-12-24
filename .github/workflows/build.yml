@@ -11,20 +11,17 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Build
-        run: >
-          xcodebuild -project Dozy.xcodeproj -scheme Dozy
-          -destination 'generic/platform=iOS Simulator'
-          -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
-      - name: Screenshot
+      - name: Test
         run: |
           DEVICE=$(xcrun simctl list devices available | grep -m1 'iPhone 16 ' | grep -oE '[0-9A-F-]{36}')
-          xcrun simctl bootstatus "$DEVICE" -b
-          xcrun simctl install "$DEVICE" build/Build/Products/Debug-iphonesimulator/Dozy.app
-          xcrun simctl launch "$DEVICE" com.anacborba.dozy --sample
-          sleep 15
-          xcrun simctl io "$DEVICE" screenshot today.png
+          xcodebuild test -project Dozy.xcodeproj -scheme Dozy \
+            -destination "id=$DEVICE" -derivedDataPath build \
+            -resultBundlePath result.xcresult CODE_SIGNING_ALLOWED=NO
+      - name: Export screenshots
+        if: always()
+        run: xcrun xcresulttool export attachments --path result.xcresult --output-path screenshots
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: today
-          path: today.png
+          name: screenshots
+          path: screenshots
