@@ -1,0 +1,30 @@
+name: Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: >
+          xcodebuild -project Dozy.xcodeproj -scheme Dozy
+          -destination 'generic/platform=iOS Simulator'
+          -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Screenshot
+        run: |
+          DEVICE=$(xcrun simctl list devices available | grep -m1 'iPhone 16 ' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl install "$DEVICE" build/Build/Products/Debug-iphonesimulator/Dozy.app
+          xcrun simctl launch "$DEVICE" com.anacborba.dozy --sample
+          sleep 15
+          xcrun simctl io "$DEVICE" screenshot today.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: today
+          path: today.png
