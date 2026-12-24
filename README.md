@@ -11,7 +11,13 @@ A native iOS pill tracker built with SwiftUI. Press and hold today's pill to pop
 
 Everything is stored on the device. VoiceOver and Reduce Motion are supported.
 
-## Running it
+## Web version
+
+`docs/` holds a version that installs from Safari with Add to Home Screen and works offline. It is plain HTML, CSS and JavaScript, with no accounts, servers or tracking. Add `?sample` to the address to see example history.
+
+It has no reminders or haptics, which need the native app.
+
+## Running the native app
 
 Requires Xcode 16 or later and iOS 17 or later. Open `Dozy.xcodeproj` and run. Launch with `--sample` to see example history.
 
