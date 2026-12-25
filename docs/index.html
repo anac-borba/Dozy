@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="A pill tracker where you pop today's pill out of the pack. Everything stays on your phone.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://monitor-de-erros.onrender.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A pill tracker where you pop today's pill out of the pack. Your pills and history stay on your phone.">
 <meta name="theme-color" content="#f1efef">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -81,7 +81,7 @@
       <button class="row danger" id="erase">Delete all data</button>
       <input id="file" type="file" accept="application/json,.json" hidden>
     </div>
-    <p class="note">Everything stays on this phone.<br><a href="https://x.com/RaotoleAditya" target="_blank" rel="noopener">Design by Aditya Raotole</a></p>
+    <p class="note">Your pills and history stay on this phone. If Dozy breaks, only the technical error is sent.<br><a href="https://x.com/RaotoleAditya" target="_blank" rel="noopener">Design by Aditya Raotole</a></p>
   </section>
 </main>
 
@@ -130,6 +130,7 @@
     <button class="plain" id="ask-no" value="no"></button>
   </form>
 </dialog>
+<script src="monitor.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

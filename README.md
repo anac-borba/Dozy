@@ -9,7 +9,7 @@ A native iOS pill tracker built with SwiftUI. Press and hold today's pill to pop
 - **Refills:** pills left, the day they run out, lot, expiry and an optional warning
 - **You:** a discreet daily reminder, CSV export and full data deletion
 
-Everything is stored on the device. VoiceOver and Reduce Motion are supported.
+Your pills and history are stored only on the device. If the web version breaks, it sends the technical error to my [error monitor](https://github.com/anac-borba/monitor-de-erros): the error type, the message without quoted text and the code location. VoiceOver and Reduce Motion are supported.
 
 ## Web version
 
