@@ -17,6 +17,8 @@ Everything is stored on the device. VoiceOver and Reduce Motion are supported.
 
 It has no reminders or haptics, which need the native app.
 
+Run its tests with `cd web-tests && npm install && npm test`. They cover saving, undo, two open tabs, day changes, backups and accessibility.
+
 ## Running the native app
 
 Requires Xcode 16 or later and iOS 17 or later. Open `Dozy.xcodeproj` and run. Launch with `--sample` to see example history.

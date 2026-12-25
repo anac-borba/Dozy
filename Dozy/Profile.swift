@@ -30,6 +30,25 @@ struct Profile: Codable, Equatable {
     }
 }
 
+extension Profile {
+    init(from decoder: Decoder) throws {
+        let saved = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            ownerName: try saved.decodeIfPresent(String.self, forKey: .ownerName) ?? "",
+            medicationName: try saved.decodeIfPresent(String.self, forKey: .medicationName) ?? "",
+            strength: try saved.decodeIfPresent(String.self, forKey: .strength) ?? ""
+        )
+        lot = try saved.decodeIfPresent(String.self, forKey: .lot) ?? lot
+        expiry = try saved.decodeIfPresent(String.self, forKey: .expiry) ?? expiry
+        stock = try saved.decodeIfPresent(Int.self, forKey: .stock)
+        refillLeadDays = try saved.decodeIfPresent(Int.self, forKey: .refillLeadDays) ?? refillLeadDays
+        isRefillAlertOn = try saved.decodeIfPresent(Bool.self, forKey: .isRefillAlertOn) ?? isRefillAlertOn
+        isReminderOn = try saved.decodeIfPresent(Bool.self, forKey: .isReminderOn) ?? isReminderOn
+        reminderMinutes = try saved.decodeIfPresent(Int.self, forKey: .reminderMinutes) ?? reminderMinutes
+        isSoundOn = try saved.decodeIfPresent(Bool.self, forKey: .isSoundOn) ?? isSoundOn
+    }
+}
+
 enum DozyDate {
     private static let english = Locale(identifier: "en_US")
 
