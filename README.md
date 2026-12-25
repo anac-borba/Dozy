@@ -1,8 +1,12 @@
 # Dozy
 
-A native iOS pill tracker built with SwiftUI. Press and hold today's pill to pop it out of the blister pack.
+A pill tracker for iPhone, as a native SwiftUI app and as an installable website. Press and hold today's pill to pop it out of the blister pack.
+
+**[Try it with example history](https://anac-borba.github.io/Dozy/?sample)** · **[Open Dozy](https://anac-borba.github.io/Dozy/)**
 
 > **Design by [Aditya Raotole](https://x.com/RaotoleAditya)**, rebuilt here with his permission. This is a personal project: it is not for sale and not on the App Store.
+
+![Today before and after taking the pill, History and Refills](.github/screens.webp)
 
 - **Today:** a two-week foil pack where only today's pill can be popped, with sound, haptics and a confirmed undo
 - **History:** a monthly calendar with the time of each dose, plus current and longest streaks
@@ -13,7 +17,7 @@ Your pills and history are stored only on the device. If the web version breaks,
 
 ## Web version
 
-`docs/` holds a version that installs from Safari with Add to Home Screen and works offline. It is plain HTML, CSS and JavaScript, with no accounts, servers or tracking. Add `?sample` to the address to see example history.
+`docs/` holds the [web version](https://anac-borba.github.io/Dozy/), which installs from Safari with Add to Home Screen and works offline. It is plain HTML, CSS and JavaScript, with no accounts, ads or analytics. Its only outside connection is the error report described above. Add `?sample` to the address to see example history.
 
 It has no reminders or haptics, which need the native app.
 
