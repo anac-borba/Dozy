@@ -141,7 +141,10 @@ final class DoseStore {
     }
 
     private static func load<Value: Decodable>(_ type: Value.Type, key: String, from defaults: UserDefaults) -> Value? {
-        defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(type, from: $0) }
+        guard let data = defaults.data(forKey: key) else { return nil }
+        if let value = try? JSONDecoder().decode(type, from: data) { return value }
+        defaults.set(data, forKey: key + ".unreadable")
+        return nil
     }
 
     var today: Date { Day.date(from: todayKey) }

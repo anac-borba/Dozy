@@ -85,12 +85,30 @@ function clean(raw) {
   };
 }
 
-function load() {
+function read() {
   try {
     return clean(JSON.parse(localStorage.getItem(KEY)));
   } catch {
     return null;
   }
+}
+
+function load() {
+  const saved = read();
+  if (saved) return saved;
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) localStorage.setItem(`${KEY}-unreadable`, raw);
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function syncTabs() {
+  if (isSample) return;
+  const saved = read();
+  if (saved) state = saved;
 }
 
 function save() {
@@ -99,7 +117,7 @@ function save() {
     localStorage.setItem(KEY, JSON.stringify(state));
     return true;
   } catch {
-    ask("Couldn't save", "This phone didn't let Dozy save. Your last change may be lost.", 'OK');
+    if (!$('ask').open) ask("Couldn't save", "This phone didn't let Dozy save. Your last change may be lost.", 'OK');
     return false;
   }
 }
@@ -292,6 +310,7 @@ function flight(from, to) {
 const todayPill = () => slots[todayIndex()].querySelector('.pill');
 
 function pop() {
+  syncTabs();
   refreshDay();
   if (isTaken()) return;
   const fly = flight(todayPill(), $('dock-pill'));
@@ -314,6 +333,7 @@ function pop() {
 async function undo() {
   const key = todayKey;
   const agreed = await ask("Undo today's dose?", "Only undo if you haven't swallowed today's pill.", 'Keep as taken', "I haven't taken it. Undo");
+  syncTabs();
   if (!agreed || key !== todayKey || !isTaken()) return;
   const fly = flight($('dock-pill'), todayPill());
   delete state.taken[key];
@@ -369,7 +389,7 @@ function renderToday() {
   $('streak').textContent = count === 0 ? 'Start today' : count === 1 ? '1 day in a row' : `${count} days in a row`;
   setMessage('today-message', todayMessage(), true);
   const imprint = (state.strength.match(/^\d{1,3}/) || [''])[0];
-  document.querySelectorAll('.pill').forEach((pill) => { pill.textContent = imprint; });
+  document.querySelectorAll('.pill').forEach((pill) => { pill.dataset.imprint = imprint; });
   slots.forEach((slot, index) => {
     const status = slotStatus(index);
     slot.className = `slot ${status}`;
@@ -564,6 +584,7 @@ function bind() {
   $('previous').addEventListener('click', () => { monthOffset -= 1; selectedDay = null; renderHistory(); });
   $('next').addEventListener('click', () => { monthOffset += 1; selectedDay = null; renderHistory(); });
   const step = (amount) => {
+    syncTabs();
     state.stock = Math.min(999, Math.max(0, state.stock + amount));
     save();
     renderRefills();
@@ -575,7 +596,9 @@ function bind() {
     $('box-lot').value = '';
     $('box-expiry').value = '';
     if ((await openDialog('box')) !== 'add') return;
-    state.stock = Math.min(999, (state.stock || 0) + Number($('box-count').value));
+    syncTabs();
+    const count = Math.max(0, Math.round(Number($('box-count').value)) || 0);
+    state.stock = Math.min(999, (state.stock || 0) + count);
     state.lot = $('box-lot').value.trim();
     state.expiry = $('box-expiry').value.trim();
     save();
@@ -587,6 +610,7 @@ function bind() {
   });
   for (const id of ['owner', 'medicine', 'strength']) {
     $(id).addEventListener('input', () => {
+      syncTabs();
       state[id] = $(id).value;
       save();
       render();
@@ -611,6 +635,12 @@ function bind() {
     render();
     showTab('today');
     start();
+  });
+  addEventListener('storage', (event) => {
+    if (event.key !== KEY) return;
+    syncTabs();
+    refreshDay();
+    render();
   });
   document.addEventListener('visibilitychange', checkDay);
   setInterval(checkDay, 20000);
