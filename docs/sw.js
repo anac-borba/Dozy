@@ -1,4 +1,4 @@
-const CACHE = 'dozy-3';
+const CACHE = 'dozy-4';
 const torn = Array.from({ length: 14 }, (_, i) => `assets/Torn${i}.webp`);
 const files = [
   './', 'style.css', 'monitor.js', 'app.js', 'manifest.webmanifest',
