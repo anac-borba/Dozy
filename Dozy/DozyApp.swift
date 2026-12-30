@@ -28,29 +28,24 @@ private struct WidgetGallery: View {
     let store: DoseStore
 
     var body: some View {
-        VStack(spacing: 24) {
-            row
-            Color.clear.frame(height: 1).onAppear { store.takeToday() }
+        VStack(spacing: 20) {
+            HStack(spacing: 20) {
+                TodayWidgetView(dose: snapshot(isTaken: false)).modifier(WidgetFrame(width: 158))
+                TodayWidgetView(dose: snapshot(isTaken: true)).modifier(WidgetFrame(width: 158))
+            }
+            WeekWidgetView(dose: snapshot(isTaken: false)).modifier(WidgetFrame(width: 338))
+            WeekWidgetView(dose: snapshot(isTaken: true)).modifier(WidgetFrame(width: 338))
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.gray)
     }
 
-    private var row: some View {
-        VStack(spacing: 20) {
-            HStack(spacing: 20) {
-                TodayWidgetView(dose: due).modifier(WidgetFrame(width: 158))
-                TodayWidgetView(dose: taken).modifier(WidgetFrame(width: 158))
-            }
-            WeekWidgetView(dose: due).modifier(WidgetFrame(width: 338))
-            WeekWidgetView(dose: taken).modifier(WidgetFrame(width: 338))
-        }
-    }
-
-    private var taken: DoseSnapshot { DoseSnapshot(record: store.record, imprint: store.profile.imprint, todayKey: store.todayKey) }
-    private var due: DoseSnapshot {
+    private func snapshot(isTaken: Bool) -> DoseSnapshot {
         var record = store.record
-        record.takenDays.remove(store.todayKey)
+        if isTaken {
+            record.takenDays.insert(store.todayKey)
+            record.takenTimes = [store.todayKey: DozyDate.exampleTime(on: store.todayKey, minutes: 482)]
+        }
         return DoseSnapshot(record: record, imprint: store.profile.imprint, todayKey: store.todayKey)
     }
 }

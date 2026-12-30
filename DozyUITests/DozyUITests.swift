@@ -45,8 +45,10 @@ final class DozyUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["--widgets"]
         app.launch()
-        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Taken at'")).firstMatch.waitForExistence(timeout: 40))
+        let taken = NSPredicate(format: "label CONTAINS 'Taken at 8:02'")
+        let found = app.descendants(matching: .any).matching(taken).firstMatch.waitForExistence(timeout: 40)
         capture("9-widgets")
+        XCTAssertTrue(found, app.debugDescription)
     }
 
     @MainActor
