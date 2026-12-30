@@ -41,6 +41,15 @@ final class DozyUITests: XCTestCase {
     }
 
     @MainActor
+    func testWidgets() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--widgets"]
+        app.launch()
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Taken at'")).firstMatch.waitForExistence(timeout: 40))
+        capture("9-widgets")
+    }
+
+    @MainActor
     func testBoxAndReminder() {
         let app = XCUIApplication()
         app.launch()
