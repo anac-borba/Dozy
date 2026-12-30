@@ -27,9 +27,3 @@ jobs:
         with:
           name: screenshots
           path: screenshots
-      - name: Foto no registro
-        if: always()
-        run: |
-          F=$(python3 -c "import json;print(next(a['exportedFileName'] for t in json.load(open('screenshots/manifest.json')) for a in t['attachments'] if '9-widgets' in a['suggestedHumanReadableName']))")
-          sips -Z 1100 -s format jpeg -s formatOptions 60 "screenshots/$F" --out f.jpg
-          base64 -i f.jpg | fold -w 4000 | sed 's/^/FOTO /'
