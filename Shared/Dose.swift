@@ -83,13 +83,20 @@ enum Storage {
     static let recordKey = "dozy.doseRecord"
     static let profileKey = "dozy.profile"
 
-    static var defaults: UserDefaults { UserDefaults(suiteName: "group.com.anacborba.dozy") ?? .standard }
+    static let group = "group.com.anacborba.dozy"
+
+    static let shared: UserDefaults? = FileManager.default
+        .containerURL(forSecurityApplicationGroupIdentifier: group)
+        .flatMap { _ in UserDefaults(suiteName: group) }
+
+    static var defaults: UserDefaults { shared ?? .standard }
 
     static func moveToSharedGroup() {
+        guard let shared else { return }
         let old = UserDefaults.standard
         for key in [recordKey, profileKey] {
             guard let data = old.data(forKey: key) else { continue }
-            if defaults.data(forKey: key) == nil { defaults.set(data, forKey: key) }
+            if shared.data(forKey: key) == nil { shared.set(data, forKey: key) }
             old.removeObject(forKey: key)
         }
     }
