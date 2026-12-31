@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 import WidgetKit
 
@@ -44,14 +45,18 @@ struct TodayWidgetView: View {
                 .foregroundStyle(DozyPalette.secondary)
             WidgetSlot(slot: dose.slotIndex, status: dose.status, imprint: dose.imprint, scale: 1.3)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-            Text(dose.isTaken ? "Done." : "Time for today's.")
-                .font(DozyFont.bold.fixed(16))
-                .foregroundStyle(DozyPalette.ink)
-                .privacySensitive()
+            if dose.isTaken {
+                Text("Done.")
+                    .font(DozyFont.bold.fixed(16))
+                    .foregroundStyle(DozyPalette.ink)
+                    .privacySensitive()
+            } else {
+                TakeButton(day: dose.todayKey).frame(maxWidth: .infinity)
+            }
         }
         .lineLimit(1)
         .minimumScaleFactor(0.8)
-        .accessibilityElement(children: .ignore)
+        .accessibilityElement(children: dose.isTaken ? .ignore : .contain)
         .accessibilityLabel("\(dose.headline) \(dose.detail)")
     }
 }
@@ -61,14 +66,19 @@ struct WeekWidgetView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(dose.headline)
-                .font(DozyFont.bold.fixed(17))
-                .foregroundStyle(DozyPalette.ink)
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(dose.headline)
+                        .font(DozyFont.bold.fixed(17))
+                        .foregroundStyle(DozyPalette.ink)
+                    Text(dose.detail)
+                        .font(DozyFont.regular.fixed(14))
+                        .foregroundStyle(DozyPalette.secondary)
+                }
                 .privacySensitive()
-            Text(dose.detail)
-                .font(DozyFont.regular.fixed(14))
-                .foregroundStyle(DozyPalette.secondary)
-                .privacySensitive()
+                Spacer(minLength: 8)
+                if !dose.isTaken { TakeButton(day: dose.todayKey) }
+            }
             Spacer(minLength: 8)
             HStack(spacing: 0) {
                 ForEach(dose.week, id: \.day) { item in
@@ -84,8 +94,25 @@ struct WeekWidgetView: View {
         }
         .lineLimit(1)
         .minimumScaleFactor(0.8)
-        .accessibilityElement(children: .ignore)
+        .accessibilityElement(children: dose.isTaken ? .ignore : .contain)
         .accessibilityLabel("\(dose.headline) \(dose.detail)")
+    }
+}
+
+/// Marks today's pill without opening the app. The undo is in the app.
+private struct TakeButton: View {
+    let day: String
+
+    var body: some View {
+        Button(intent: TakePillIntent(day: day)) {
+            Text("Took it")
+                .font(DozyFont.semibold.fixed(14))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 16)
+                .frame(height: 32)
+                .background(DozyPalette.ink, in: Capsule())
+        }
+        .buttonStyle(.plain)
     }
 }
 

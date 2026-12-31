@@ -80,7 +80,7 @@ struct TodayView: View {
             if !Task.isCancelled { selectedIndex = nil }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { store.refreshToday() }
+            if phase == .active { store.reload() }
         }
         .onReceive(dayChanged) { _ in store.refreshToday() }
         .confirmationDialog(

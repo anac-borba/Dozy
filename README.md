@@ -12,7 +12,7 @@ A pill tracker for iPhone, as a native SwiftUI app and as an installable website
 - **History:** a monthly calendar with the time of each dose, plus current and longest streaks
 - **Refills:** pills left, the day they run out, lot, expiry and an optional warning
 - **You:** a discreet daily reminder, CSV export and full data deletion
-- **Widget:** today's pill or the whole week on the Home Screen, and a circle for the Lock Screen. It never shows the medication name, and tapping it opens the app
+- **Widget:** today's pill or the whole week on the Home Screen, and a circle for the Lock Screen. It never shows the medication name. "Took it" marks today's dose without opening the app and cancels the reminder; tapping anywhere else opens it
 
 Your pills and history are stored only on the device. If the web version breaks, it sends the technical error to my [error monitor](https://github.com/anac-borba/monitor-de-erros): the error type, the message without quoted text and the code location. VoiceOver and Reduce Motion are supported.
 

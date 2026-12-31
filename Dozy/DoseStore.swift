@@ -27,7 +27,9 @@ final class DoseStore {
         refreshToday()
     }
 
-    static func saved() -> DoseStore {
+    static let shared = saved()
+
+    private static func saved() -> DoseStore {
         Storage.moveToSharedGroup()
         return DoseStore(
             profile: Storage.load(Profile.self, key: Storage.profileKey) ?? .initial,
@@ -143,14 +145,23 @@ final class DoseStore {
     }
 
     func takeToday() {
-        guard !isTodayTaken else { return }
-        record.takenDays.insert(todayKey)
-        record.takenTimes = (record.takenTimes ?? [:]).merging([todayKey: Date()]) { $1 }
-        if let stock = profile.stock, stock > 0 {
-            profile.stock = stock - 1
-            record.stockUsedOn = todayKey
-        }
+        guard record.take(on: todayKey, at: Date(), from: &profile) else { return }
         save()
+    }
+
+    /// A widget left on the screen past midnight still asks for yesterday, and that tap is ignored.
+    func take(on day: String) {
+        refreshToday()
+        if day == todayKey { takeToday() }
+    }
+
+    /// Reads what the widget may have written while the app was away.
+    func reload() {
+        if defaults != nil {
+            profile = Storage.load(Profile.self, key: Storage.profileKey) ?? profile
+            record = Storage.load(DoseRecord.self, key: Storage.recordKey) ?? record
+        }
+        refreshToday()
     }
 
     func undoToday() {

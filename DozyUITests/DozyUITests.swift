@@ -51,6 +51,27 @@ final class DozyUITests: XCTestCase {
         XCTAssertTrue(found, app.debugDescription)
     }
 
+    /// The widget's button writes to the same place the app reads from.
+    @MainActor
+    func testWidgetButtonMarksToday() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--widgets"]
+        app.launch()
+        let button = app.buttons["Took it"].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 40), app.debugDescription)
+        button.tap()
+        sleep(3)
+        app.terminate()
+
+        app.launchArguments = []
+        app.launch()
+        XCTAssertTrue(app.buttons["Undo"].waitForExistence(timeout: 40))
+        capture("10-from-widget")
+        app.buttons["Undo"].tap()
+        app.buttons["I haven't taken it. Undo"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["hold-to-pop"].waitForExistence(timeout: 20))
+    }
+
     @MainActor
     func testBoxAndReminder() {
         let app = XCUIApplication()

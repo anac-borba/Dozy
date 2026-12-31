@@ -4,6 +4,10 @@ import SwiftUI
 struct DozyApp: App {
     private let usesSampleData = ProcessInfo.processInfo.arguments.contains("--sample")
 
+    init() {
+        TakePill.mark = { DoseStore.shared.take(on: $0) }
+    }
+
     var body: some Scene {
         WindowGroup {
             #if DEBUG
@@ -19,7 +23,7 @@ struct DozyApp: App {
     }
 
     private var root: some View {
-        RootView(store: usesSampleData ? .sample() : .saved())
+        RootView(store: usesSampleData ? .sample() : .shared)
     }
 }
 
