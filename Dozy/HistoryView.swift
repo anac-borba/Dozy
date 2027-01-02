@@ -14,10 +14,21 @@ struct HistoryView: View {
                 monthPicker
                 calendar
                 Divider()
-                Text(selectionText)
-                    .font(DozyFont.semibold.size(15))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityIdentifier("day-detail")
+                HStack {
+                    Text(selectionText)
+                        .font(DozyFont.semibold.size(15))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityIdentifier("day-detail")
+                    if let key = selectedKey, store.status(on: key) == .missed || store.isLate(key) {
+                        Button(store.isLate(key) ? "Undo" : "I took it") { store.fix(key) }
+                            .font(DozyFont.semibold.size(14))
+                            .padding(.horizontal, 16)
+                            .frame(minHeight: 44)
+                            .background(DozyPalette.ink.opacity(0.08), in: Capsule())
+                            .accessibilityIdentifier("fix-day")
+                    }
+                }
+                .frame(minHeight: 44)
             }
             HStack(spacing: 12) {
                 stat("Current", value: store.streak)
@@ -120,6 +131,7 @@ struct HistoryView: View {
         if let time = store.record.takenTimes?[key] {
             return "\(day): taken at \(DozyDate.time(time))"
         }
+        if store.isLate(key) { return "\(day): taken, no time" }
         return "\(day): \(store.status(on: key).rawValue.lowercased())"
     }
 

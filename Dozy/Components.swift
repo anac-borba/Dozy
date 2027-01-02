@@ -33,7 +33,7 @@ struct Card<Content: View>: View {
                 DozyPalette.dock.opacity(0.72),
                 in: RoundedRectangle(cornerRadius: 24, style: .continuous)
             )
-            .shadow(color: DozyPalette.ink.opacity(0.06), radius: 10, y: 5)
+            .shadow(color: DozyPalette.shade.opacity(0.06), radius: 10, y: 5)
     }
 }
 

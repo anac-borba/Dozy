@@ -25,6 +25,16 @@ struct YouView: View {
                 }
                 Divider()
                 Toggle("Sounds", isOn: store.binding(\.isSoundOn))
+                Divider()
+                HStack {
+                    Text("Appearance")
+                    Spacer()
+                    Picker("Appearance", selection: store.binding(\.appearance)) {
+                        ForEach(Appearance.allCases) { Text($0.rawValue).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .frame(maxWidth: 190)
+                }
             }
             .tint(DozyPalette.avatar)
             Card {

@@ -1,4 +1,20 @@
-import Foundation
+import SwiftUI
+
+enum Appearance: String, Codable, CaseIterable, Identifiable {
+    case auto = "Auto"
+    case light = "Light"
+    case dark = "Dark"
+
+    var id: String { rawValue }
+
+    var colorScheme: ColorScheme? {
+        switch self {
+        case .auto: nil
+        case .light: .light
+        case .dark: .dark
+        }
+    }
+}
 
 struct Profile: Codable, Equatable {
     var ownerName: String
@@ -12,6 +28,7 @@ struct Profile: Codable, Equatable {
     var isReminderOn = false
     var reminderMinutes = 8 * 60
     var isSoundOn = true
+    var appearance = Appearance.auto
 
     var avatar: String {
         ownerName.trimmingCharacters(in: .whitespaces).first.map { String($0).uppercased() } ?? "D"
@@ -46,6 +63,7 @@ extension Profile {
         isReminderOn = try saved.decodeIfPresent(Bool.self, forKey: .isReminderOn) ?? isReminderOn
         reminderMinutes = try saved.decodeIfPresent(Int.self, forKey: .reminderMinutes) ?? reminderMinutes
         isSoundOn = try saved.decodeIfPresent(Bool.self, forKey: .isSoundOn) ?? isSoundOn
+        appearance = (try? saved.decodeIfPresent(Appearance.self, forKey: .appearance)) ?? appearance
     }
 }
 

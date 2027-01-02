@@ -62,10 +62,10 @@ struct PillSlotView: View {
     private var todayRing: some View {
         ZStack {
             Capsule()
-                .stroke(DozyPalette.ring.opacity(0.75), lineWidth: 1.3)
+                .stroke(DozyPalette.mark.opacity(0.75), lineWidth: 1.3)
             Capsule()
                 .trim(from: 0, to: progress)
-                .stroke(DozyPalette.ring, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                .stroke(DozyPalette.mark, style: StrokeStyle(lineWidth: 3, lineCap: .round))
                 .opacity(progress == 0 ? 0 : 1)
         }
         .frame(width: PackLayout.pocket.width + 7, height: PackLayout.pocket.height + 7)
@@ -82,11 +82,11 @@ struct PillView: View {
             .overlay {
                 Text(imprint)
                     .font(DozyFont.semibold.fixed(14))
-                    .foregroundStyle(DozyPalette.ink.opacity(0.26))
+                    .foregroundStyle(DozyPalette.shade.opacity(0.26))
                     .shadow(color: .white, radius: 0.3, x: 0.6, y: 0.9)
                     .offset(x: -14)
             }
-            .shadow(color: DozyPalette.ink.opacity(0.35), radius: 2.5, x: 1, y: 3)
+            .shadow(color: DozyPalette.shade.opacity(0.35), radius: 2.5, x: 1, y: 3)
             .accessibilityHidden(true)
     }
 }

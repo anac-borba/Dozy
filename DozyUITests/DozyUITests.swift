@@ -41,6 +41,31 @@ final class DozyUITests: XCTestCase {
     }
 
     @MainActor
+    func testDarkAndForgottenDay() {
+        XCUIDevice.shared.appearance = .dark
+        defer { XCUIDevice.shared.appearance = .light }
+        let app = XCUIApplication()
+        app.launchArguments = ["--sample"]
+        app.launch()
+        XCTAssertTrue(app.buttons["hold-to-pop"].waitForExistence(timeout: 40))
+        capture("11-dark-today")
+        app.tabBars.buttons["History"].tap()
+        let missed = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'day-' AND value == 'Missed'")).firstMatch
+        if !missed.exists { app.buttons["Previous month"].tap() }
+        XCTAssertTrue(missed.waitForExistence(timeout: 20))
+        missed.tap()
+        app.buttons["fix-day"].tap()
+        XCTAssertTrue(app.staticTexts["day-detail"].label.contains("taken, no time"))
+        capture("12-dark-history")
+        app.tabBars.buttons["You"].tap()
+        capture("13-dark-you")
+        app.launchArguments = ["--widgets"]
+        app.launch()
+        sleep(3)
+        capture("14-dark-widgets")
+    }
+
+    @MainActor
     func testWidgets() {
         let app = XCUIApplication()
         app.launchArguments = ["--widgets"]

@@ -14,9 +14,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 </head>
 <body>
+<div class="top" aria-hidden="true"></div>
 <main>
   <section id="today">
     <header><i id="avatar" aria-hidden="true"></i><span id="date"></span><b id="streak"></b></header>
@@ -42,7 +45,7 @@
     <div class="card">
       <div class="row month"><b id="month"></b><button id="previous" aria-label="Previous month">‹</button><button id="next" aria-label="Next month">›</button></div>
       <div class="grid" id="calendar"></div>
-      <p id="detail" aria-live="polite"></p>
+      <div class="detail"><p id="detail" aria-live="polite"></p><button id="fix" hidden></button></div>
     </div>
     <div class="stats">
       <div><b id="current"></b>Current</div>
@@ -73,6 +76,7 @@
     </div>
     <div class="card">
       <label class="row">Sounds<input id="sound" type="checkbox" role="switch"></label>
+      <div class="row">Appearance<div class="choice" id="theme" role="group" aria-label="Appearance"><button data-theme-choice="auto">Auto</button><button data-theme-choice="light">Light</button><button data-theme-choice="dark">Dark</button></div></div>
     </div>
     <div class="card">
       <button class="row" id="export">Export history</button>

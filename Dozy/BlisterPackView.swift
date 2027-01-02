@@ -37,7 +37,7 @@ struct BlisterPackView: View {
                 .position(x: 144, y: 426)
         }
         .frame(width: PackLayout.size.width, height: PackLayout.size.height)
-        .shadow(color: DozyPalette.ink.opacity(0.28), radius: 16, x: 3, y: 16)
+        .shadow(color: DozyPalette.shade.opacity(0.28), radius: 16, x: 3, y: 16)
         .rotation3DEffect(
             .degrees(reduceMotion ? 0 : Double(holdProgress) * 7),
             axis: (x: -0.4, y: 1, z: 0.1),

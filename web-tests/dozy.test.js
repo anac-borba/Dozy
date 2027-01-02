@@ -159,13 +159,50 @@ test('a full phone says so instead of pretending to save', async () => {
   await context.close();
 });
 
-test('every screen passes axe on a phone', async () => {
+test('a forgotten day can be marked later and put back', async () => {
+  const { page, context, errors } = await open({ state: saved() });
+  await page.click('nav [data-tab=history]');
+  await page.click('#calendar [aria-label^="Thu 24"]');
+  await page.click('#fix');
+  assert.equal(await page.textContent('#detail'), 'Thu 24 December: taken, no time');
+  let state = await stored(page);
+  assert.deepEqual([state.taken, state.stock], [{ '2026-12-24': '2026-12-24' }, 9]);
+  await page.reload();
+  await page.click('nav [data-tab=history]');
+  await page.click('#calendar [aria-label^="Thu 24"]');
+  await page.click('#fix');
+  state = await stored(page);
+  assert.deepEqual([state.taken, state.stock], [{}, 10]);
+  await page.click('#calendar [aria-label^="Fri 25"]');
+  assert.equal(await page.isVisible('#fix'), false);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('the appearance follows the phone until one is chosen', async () => {
+  const { page, context } = await open({ state: saved(), colorScheme: 'dark' });
+  const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+  assert.equal(await theme(), 'dark');
+  await page.click('nav [data-tab=you]');
+  await page.click('[data-theme-choice=light]');
+  await page.reload();
+  assert.equal(await theme(), 'light');
+  await context.close();
+});
+
+test('nothing on the page blurs what is behind it', async () => {
+  const css = await readFile(join(docs, 'style.css'), 'utf8');
+  assert.doesNotMatch(css, /blur\(/);
+});
+
+for (const colorScheme of ['light', 'dark']) test(`every screen passes axe on a phone, ${colorScheme}`, async () => {
   const axe = await readFile(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
-  const { page, context } = await open({ state: saved({ lot: '1A', expiry: '01/2020', taken: { '2026-12-24': '2026-12-24T11:00:00Z' } }), viewport: { width: 390, height: 844 } });
+  const { page, context } = await open({ state: saved({ lot: '1A', expiry: '01/2020', taken: { '2026-12-24': '2026-12-24T11:00:00Z' } }), viewport: { width: 390, height: 844 }, colorScheme });
   await page.evaluate(axe);
   const problems = [];
   for (const tab of ['today', 'history', 'refills', 'you']) {
     await page.click(`nav [data-tab=${tab}]`);
+    if (tab === 'history') await page.click('#calendar .missed');
     const found = await page.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }));
     found.violations.forEach((v) => v.nodes.forEach((n) => problems.push(`${tab}: ${v.id} ${n.target}`)));
   }

@@ -85,7 +85,7 @@ struct WeekWidgetView: View {
                     VStack(spacing: 8) {
                         Text(item.day.abbreviation)
                             .font(DozyFont.semibold.fixed(12))
-                            .foregroundStyle(DozyPalette.print)
+                            .foregroundStyle(DozyPalette.secondary)
                         WidgetSlot(slot: item.slot, status: item.status, imprint: "", scale: 0.44)
                     }
                     .frame(maxWidth: .infinity)
@@ -110,7 +110,7 @@ private struct TakeButton: View {
                 .foregroundStyle(.white)
                 .padding(.horizontal, 16)
                 .frame(height: 32)
-                .background(DozyPalette.ink, in: Capsule())
+                .background(DozyPalette.avatar, in: Capsule())
         }
         .buttonStyle(.plain)
     }

@@ -9,9 +9,9 @@ A pill tracker for iPhone, as a native SwiftUI app and as an installable website
 ![Today before and after taking the pill, History and Refills](.github/screens.webp)
 
 - **Today:** a two-week foil pack where only today's pill can be popped, with sound, haptics and a confirmed undo
-- **History:** a monthly calendar with the time of each dose, plus current and longest streaks
+- **History:** a monthly calendar with the time of each dose, plus current and longest streaks. A dose you took but forgot to mark can be added later
 - **Refills:** pills left, the day they run out, lot, expiry and an optional warning
-- **You:** a discreet daily reminder, CSV export and full data deletion
+- **You:** light and dark appearance, a discreet daily reminder, CSV export and full data deletion
 - **Widget:** today's pill or the whole week on the Home Screen, and a circle for the Lock Screen. It never shows the medication name. "Took it" marks today's dose without opening the app and cancels the reminder; tapping anywhere else opens it
 
 Your pills and history are stored only on the device. If the web version breaks, it sends the technical error to my [error monitor](https://github.com/anac-borba/monitor-de-erros): the error type, the message without quoted text and the code location. VoiceOver and Reduce Motion are supported.
@@ -22,13 +22,15 @@ Your pills and history are stored only on the device. If the web version breaks,
 
 It has no reminders, haptics or widget, which need the native app.
 
-Run its tests with `cd web-tests && npm install && npm test`. They cover saving, undo, two open tabs, day changes, backups and accessibility.
+Run its tests with `cd web-tests && npm install && npm test`. They cover saving, undo, forgotten days, two open tabs, day changes, backups, appearance and accessibility.
 
 ## Running the native app
 
 Requires Xcode 16 or later and iOS 17 or later. Open `Dozy.xcodeproj` and run. Launch with `--sample` to see example history.
 
-The widget reads today's dose through the App Group `group.com.anacborba.dozy`. To run on a real iPhone, choose your own team and App Group in Signing & Capabilities, for both the Dozy and DozyWidget targets.
+The widget reads today's dose through the App Group `group.com.anacborba.dozy`. To run on a real iPhone, choose your own team and App Group in Signing & Capabilities, for both the Dozy and DozyWidget targets. If you change the App Group, change `Storage.group` in `Shared/Dose.swift` to match.
+
+Then open Dozy once, touch and hold the Home Screen, tap Edit, Add Widget, and search for Dozy. The website can't add a widget, because iOS only allows that for native apps.
 
 ## Credits
 

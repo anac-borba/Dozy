@@ -123,6 +123,7 @@ function save() {
 }
 
 const todayIndex = () => distance(state.packStart, todayKey);
+const isLate = (key) => (state.taken[key] || '').length === 10;
 const isTaken = (key = todayKey) => key in state.taken;
 const weekday = (index) => WEEKDAYS[index % 7];
 
@@ -435,11 +436,29 @@ function renderHistory() {
   });
   const labels = { taken: '', today: 'due today', upcoming: 'upcoming', missed: 'missed', untracked: 'not tracked' };
   $('detail').textContent = selectedDay
-    ? `${dayText(selectedDay)}: ${isTaken(selectedDay) ? `taken at ${timeText(state.taken[selectedDay])}` : labels[statusOf(selectedDay)]}`
+    ? `${dayText(selectedDay)}: ${isLate(selectedDay) ? 'taken, no time' : isTaken(selectedDay) ? `taken at ${timeText(state.taken[selectedDay])}` : labels[statusOf(selectedDay)]}`
     : 'Tap a day to see its time.';
+  const canMark = selectedDay && statusOf(selectedDay) === 'missed';
+  $('fix').hidden = !canMark && !(selectedDay && isLate(selectedDay));
+  $('fix').textContent = canMark ? 'I took it' : 'Undo';
   $('current').textContent = streak();
   $('longest').textContent = longestStreak();
   $('total').textContent = Object.keys(state.taken).length;
+}
+
+function fixDay() {
+  syncTabs();
+  const key = selectedDay;
+  if (!key) return;
+  if (isLate(key)) {
+    delete state.taken[key];
+    if (state.stock !== null) state.stock = Math.min(999, state.stock + 1);
+  } else if (statusOf(key) === 'missed') {
+    state.taken[key] = key;
+    if (state.stock > 0) state.stock -= 1;
+  }
+  save();
+  render();
 }
 
 function isExpired() {
@@ -474,6 +493,7 @@ function renderYou() {
     if (document.activeElement !== $(id)) $(id).value = state[id];
   }
   $('sound').checked = state.sound;
+  document.querySelectorAll('[data-theme-choice]').forEach((button) => button.setAttribute('aria-pressed', button.dataset.themeChoice === Theme.get()));
 }
 
 function render() {
@@ -542,7 +562,7 @@ function historyCsv() {
   const days = Math.max(0, distance(first, todayKey));
   const rows = Array.from({ length: days + 1 }, (_, index) => {
     const key = shift(first, index);
-    return `${key},${statusOf(key)},${isTaken(key) ? timeText(state.taken[key]) : ''}`;
+    return `${key},${statusOf(key)},${isTaken(key) && !isLate(key) ? timeText(state.taken[key]) : ''}`;
   });
   return ['Date,Status,Time', ...rows].join('\n');
 }
@@ -583,6 +603,11 @@ function bind() {
   $('undo').addEventListener('click', undo);
   $('previous').addEventListener('click', () => { monthOffset -= 1; selectedDay = null; renderHistory(); });
   $('next').addEventListener('click', () => { monthOffset += 1; selectedDay = null; renderHistory(); });
+  $('fix').addEventListener('click', fixDay);
+  document.querySelectorAll('[data-theme-choice]').forEach((button) => button.addEventListener('click', () => {
+    Theme.set(button.dataset.themeChoice);
+    renderYou();
+  }));
   const step = (amount) => {
     syncTabs();
     state.stock = Math.min(999, Math.max(0, state.stock + amount));

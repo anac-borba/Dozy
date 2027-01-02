@@ -175,6 +175,22 @@ final class DoseStore {
         save()
     }
 
+    /// A day marked later has no time, which is how it can be told apart and put back.
+    func isLate(_ key: String) -> Bool {
+        key != todayKey && record.takenDays.contains(key) && record.takenTimes?[key] == nil
+    }
+
+    func fix(_ key: String) {
+        if isLate(key) {
+            record.takenDays.remove(key)
+            if let stock = profile.stock { profile.stock = min(stock + 1, 999) }
+        } else if status(on: key) == .missed {
+            record.takenDays.insert(key)
+            if let stock = profile.stock, stock > 0 { profile.stock = stock - 1 }
+        }
+        save()
+    }
+
     func addBox(count: Int, lot: String, expiry: String) {
         update {
             $0.stock = ($0.stock ?? 0) + count

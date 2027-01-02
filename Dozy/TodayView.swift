@@ -20,7 +20,7 @@ struct RootView: View {
                 .tabItem { tabLabel("You", symbol: "person") }
         }
         .tint(DozyPalette.ink)
-        .preferredColorScheme(.light)
+        .preferredColorScheme(store.profile.appearance.colorScheme)
     }
 
     private func tabLabel(_ title: String, symbol: String) -> some View {
@@ -119,7 +119,7 @@ struct TodayView: View {
                 .contentTransition(.numericText())
                 .padding(.horizontal, 13)
                 .frame(minHeight: 32)
-                .background(.white.opacity(0.42), in: Capsule())
+                .background(DozyPalette.chip, in: Capsule())
         }
         .lineLimit(1)
         .minimumScaleFactor(0.8)
@@ -162,7 +162,7 @@ struct MessageView: View {
         .lineLimit(1)
         .minimumScaleFactor(0.7)
         .id(message)
-        .transition(.blurReplace)
+        .transition(.opacity)
         .frame(maxWidth: .infinity, alignment: .leading)
         .animation(.easeInOut(duration: 0.3), value: message)
         .accessibilityElement(children: .combine)
@@ -198,7 +198,7 @@ struct DockView: View {
         .background {
             Capsule()
                 .fill(DozyPalette.dock)
-                .shadow(color: DozyPalette.ink.opacity(0.12), radius: 10, y: 5)
+                .shadow(color: DozyPalette.shade.opacity(0.12), radius: 10, y: 5)
         }
         .overlay {
             if !store.isTodayTaken {
@@ -217,7 +217,7 @@ struct DockView: View {
     private var pocket: some View {
         ZStack {
             Capsule()
-                .fill(DozyPalette.recess.shadow(.inner(color: DozyPalette.ink.opacity(0.3), radius: 3, y: 2)))
+                .fill(DozyPalette.recess.shadow(.inner(color: DozyPalette.shade.opacity(0.3), radius: 3, y: 2)))
             Capsule()
                 .trim(from: 0, to: holdProgress)
                 .stroke(DozyPalette.ring, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
